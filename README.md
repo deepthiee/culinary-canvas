@@ -1,16 +1,77 @@
-# React + Vite
+# 🍳 CulinaryCanvas – Recipe Discovery App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+CulinaryCanvas is a responsive, frontend-only web application where users can discover recipes, search by name, filter by category, and view full cooking details. It is built with React and uses the public TheMealDB API.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Mock user registration and login with form validation
+- Login state saved in the browser (LocalStorage)
+- Live recipe search with debounce
+- Category filters (Beef, Chicken, Dessert, Vegan, etc.)
+- Responsive recipe card grid (1 to 4 columns)
+- Dynamic recipe details page (`/recipe/:id`)
+- Ingredients table and step-by-step instructions
+- Loading, error and "no results" states
+- Responsive Navbar with mobile menu
 
-## React Compiler
+### In progress
+- Quick-view recipe modal
+- Add to Favorites with Redux Toolkit
+- Favorites page saved in LocalStorage
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+| Area | Technology |
+|---|---|
+| Frontend | React.js (Vite) |
+| Styling | Tailwind CSS |
+| State Management | Redux Toolkit |
+| Routing | React Router DOM |
+| API | Axios + TheMealDB |
+| Storage | LocalStorage |
+| Version Control | Git & GitHub |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Project Structure
+
+```
+src/
+├── api/           # API calls (mealApi.js)
+├── app/           # Redux store
+├── components/    # Navbar, Footer, Layout, RecipeCard, SearchBar, CategoryFilter
+├── features/      # Redux slices (auth)
+├── pages/         # Home, Login, Register, RecipeDetails, NotFound
+├── App.jsx        # Routes
+└── main.jsx       # App entry point
+```
+
+## How to Run Locally
+
+1. Clone the repository
+   ```bash
+   git clone https://github.com/deepthiee/culinary-canvas.git
+   ```
+2. Go into the project folder
+   ```bash
+   cd culinary-canvas
+   ```
+3. Install dependencies
+   ```bash
+   npm install
+   ```
+4. Start the app
+   ```bash
+   npm run dev
+   ```
+5. Open `http://localhost:5173` in your browser
+
+## API
+
+Recipe data is provided by [TheMealDB](https://www.themealdb.com/api.php) (free public API).
+
+## Note
+
+Registration and login are mock features. User data is stored only in the browser's LocalStorage, and no backend is used.
+
+## Author
+
+**Deepthi**
