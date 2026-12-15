@@ -3,6 +3,7 @@ import { searchMeals, getCategories, filterByCategory } from '../api/mealApi';
 import RecipeCard from '../components/RecipeCard';
 import SearchBar from '../components/SearchBar';
 import CategoryFilter from '../components/CategoryFilter';
+import RecipeModal from '../components/RecipeModal';
 
 export default function Home() {
   const [meals, setMeals] = useState([]);
@@ -11,6 +12,7 @@ export default function Home() {
   const [category, setCategory] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [selectedId, setSelectedId] = useState(null);
 
   // Load the category buttons once
   useEffect(() => {
@@ -29,7 +31,7 @@ export default function Home() {
       let request;
       if (query.trim()) request = searchMeals(query.trim());
       else if (category) request = filterByCategory(category);
-      else request = searchMeals('chicken'); // default "trending" list
+      else request = searchMeals('chicken');
 
       request
         .then((res) => {
@@ -41,7 +43,7 @@ export default function Home() {
         .finally(() => {
           if (!cancelled) setLoading(false);
         });
-    }, 400); // wait 0.4s after typing stops
+    }, 400);
 
     return () => {
       cancelled = true;
@@ -84,9 +86,17 @@ export default function Home() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {meals.map((meal) => (
-          <RecipeCard key={meal.idMeal} meal={meal} />
+          <RecipeCard
+            key={meal.idMeal}
+            meal={meal}
+            onQuickView={setSelectedId}
+          />
         ))}
       </div>
+
+      {selectedId && (
+        <RecipeModal mealId={selectedId} onClose={() => setSelectedId(null)} />
+      )}
     </div>
   );
 }
