@@ -58,6 +58,8 @@ The app has five layers:
 ```
 culinary-canvas/
 ├── .github/workflows/deploy.yml   # builds and deploys to GitHub Pages
+├── docs/
+│   └── architecture.png
 ├── public/
 ├── src/
 │   ├── api/
@@ -101,20 +103,6 @@ culinary-canvas/
 - **My Kitchen:** the free API filters by one ingredient only. The app requests each ingredient separately, counts how often each recipe appears, loads details for the best matches, and compares their ingredient lists with the user's list.
 - **State:** Redux Toolkit manages the logged-in user and the favorites. The store saves favorites to LocalStorage on every change and reads them back at startup.
 - **Routing:** `HashRouter` is used so pages do not break on refresh when hosted on GitHub Pages.
-
-## Screenshots
-
-| Home | Recipe details |
-|---|---|
-| ![Home](docs/home.png) | ![Details](docs/details.png) |
-
-| Quick View | Favorites |
-|---|---|
-| ![Quick View](docs/quickview.png) | ![Favorites](docs/favorites.png) |
-
-| My Kitchen | Shopping List |
-|---|---|
-| ![My Kitchen](docs/pantry.png) | ![Shopping List](docs/shopping.png) |
 
 ## Run Locally
 
