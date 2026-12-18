@@ -4,6 +4,7 @@ import RecipeCard from '../components/RecipeCard';
 import SearchBar from '../components/SearchBar';
 import CategoryFilter from '../components/CategoryFilter';
 import RecipeModal from '../components/RecipeModal';
+import SurpriseButton from '../components/SurpriseButton';
 
 export default function Home() {
   const [meals, setMeals] = useState([]);
@@ -69,6 +70,7 @@ export default function Home() {
 
   return (
     <div className="space-y-6">
+      <div className="mb-4"><SurpriseButton /></div>
       <SearchBar value={query} onChange={handleSearch} />
       <CategoryFilter
         categories={categories}
